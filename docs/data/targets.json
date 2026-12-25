@@ -1,0 +1,35 @@
+{
+ "nutrients": [
+  {"id":"protein","name":"Protein","unit":"g","group":"macro","weight":1.5},
+  {"id":"fibre","name":"Fibre","unit":"g","group":"macro","male":25,"female":25,"weight":1},
+  {"id":"ala","name":"Omega-3 (ALA)","unit":"g","group":"fat","energyShare":0.5,"weight":1.2},
+  {"id":"epadha","name":"Omega-3 (EPA + DHA)","unit":"g","group":"fat","male":0.25,"female":0.25,"weight":0,"supplement":true},
+  {"id":"ca","name":"Calcium","unit":"mg","group":"mineral","male":950,"female":950,"under25":1000,"weight":1.5},
+  {"id":"fe","name":"Iron","unit":"mg","group":"mineral","male":11,"female":16,"postmenopausal":11,"weight":1.5},
+  {"id":"zn","name":"Zinc","unit":"mg","group":"mineral","male":14,"female":11,"weight":1.5,"note":"Set for a diet high in phytate (900 mg a day), as whole grains and pulses reduce zinc absorption."},
+  {"id":"mg","name":"Magnesium","unit":"mg","group":"mineral","male":350,"female":300,"weight":1},
+  {"id":"k","name":"Potassium","unit":"mg","group":"mineral","male":3500,"female":3500,"weight":0.8},
+  {"id":"se","name":"Selenium","unit":"µg","group":"mineral","male":70,"female":70,"weight":0.4},
+  {"id":"iodine","name":"Iodine","unit":"µg","group":"mineral","male":150,"female":150,"weight":0.4},
+  {"id":"a","name":"Vitamin A","unit":"µg","group":"vitamin","male":750,"female":650,"weight":0.8},
+  {"id":"c","name":"Vitamin C","unit":"mg","group":"vitamin","male":110,"female":95,"weight":1},
+  {"id":"d","name":"Vitamin D","unit":"µg","group":"vitamin","male":15,"female":15,"weight":0.1,"supplement":true},
+  {"id":"e","name":"Vitamin E","unit":"mg","group":"vitamin","male":13,"female":11,"weight":0.8},
+  {"id":"vk","name":"Vitamin K","unit":"µg","group":"vitamin","male":70,"female":70,"weight":0.5},
+  {"id":"b1","name":"Vitamin B1","unit":"mg","group":"vitamin","perMJ":0.1,"weight":0.8},
+  {"id":"b2","name":"Vitamin B2","unit":"mg","group":"vitamin","male":1.6,"female":1.6,"weight":1},
+  {"id":"b6","name":"Vitamin B6","unit":"mg","group":"vitamin","male":1.7,"female":1.6,"weight":0.8},
+  {"id":"b9","name":"Folate","unit":"µg","group":"vitamin","male":330,"female":330,"weight":1},
+  {"id":"b12","name":"Vitamin B12","unit":"µg","group":"vitamin","male":4,"female":4,"weight":0.15,"supplement":true}
+ ],
+ "limits": [
+  {"id":"na","name":"Sodium","unit":"mg","max":2000,"weight":0.6,"note":"Safe and adequate intake for adults"},
+  {"id":"sat","name":"Saturated fat","unit":"g","maxEnergyShare":10,"weight":0.6,"note":"As low as possible; 10% of energy is a widely used ceiling"},
+  {"id":"freeSugar","name":"Added sugar","unit":"g","maxEnergyShare":5,"weight":0.4,"note":"Sugar, honey and syrups in recipes"}
+ ],
+ "upper": {
+  "total": {"d":100,"b6":12,"zn":25,"se":255,"ca":2500,"iodine":600,"fe":40,"cu":5},
+  "supplementOnly": {"mg":250,"b9":1000,"a":3000,"e":300}
+ },
+ "retention": {"c":0.6,"b9":0.7,"b1":0.8,"b6":0.85}
+}

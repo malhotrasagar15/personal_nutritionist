@@ -1,0 +1,17 @@
+{
+ "focuses": {
+  "men": {"label":"Men's wellness","groups":[
+   {"title":"Zinc, selenium and magnesium","why":"Zinc contributes to normal fertility and normal testosterone levels, selenium to normal sperm formation, magnesium to normal muscle function.","evidence":"Authorised EU health claims. They describe normal function; eating more than you need does not raise testosterone.","foods":["pumpkin_seed","brazil_nut","chickpeas","green_lentils","red_lentils","oats","cashew","dark_chocolate"],"sources":["eu432"]},
+   {"title":"Heart health","why":"Walnuts, seeds, olive oil, oats and beans supply unsaturated fats and soluble fibre.","evidence":"Strong for replacing saturated with unsaturated fat and for oat beta-glucan lowering cholesterol.","foods":["walnut","flax","chia","olive_oil","oats","barley","white_beans","black_beans","kidney_beans"],"sources":["eu432"]},
+   {"title":"Tomatoes, peppers and greens","why":"Good sources of carotenoids such as lycopene, plus folate and vitamin C.","evidence":"Vegetable-rich diets are well supported. Evidence that lycopene itself protects the prostate is limited and mixed.","foods":["canned_tomato","passata","tomato_paste","tomato","red_pepper","spinach","frozen_spinach","broccoli"],"sources":[]},
+   {"title":"Muscle and recovery","why":"Protein contributes to the growth and maintenance of muscle.","evidence":"Authorised EU health claim; works together with resistance exercise.","foods":["tofu","tempeh","greek_yogurt","fresh_cheese","paneer","soy_drink","edamame","soy_mince"],"sources":["eu432"]}
+  ]},
+  "women": {"label":"Women's wellness","groups":[
+   {"title":"Iron with vitamin C","why":"Vitamin C increases iron absorption from plants. Iron needs are higher before menopause.","evidence":"Authorised EU health claim and higher EFSA reference value.","foods":["green_lentils","red_lentils","cooked_lentils","black_beans","kidney_beans","tofu","spinach","frozen_spinach","red_pepper","orange","lemon"],"sources":["eu432","efsaDrv"]},
+   {"title":"Folate","why":"Folate contributes to blood formation and reduces tiredness.","evidence":"Authorised EU health claim. Anyone planning a pregnancy needs a folic acid supplement; ask a doctor.","foods":["spinach","frozen_spinach","chickpeas","black_beans","white_beans","orange","broccoli","edamame"],"sources":["eu432"]},
+   {"title":"Bone health","why":"Calcium and protein are needed for the maintenance of normal bones.","evidence":"Authorised EU health claims.","foods":["milk","yogurt","greek_yogurt","fresh_cheese","tofu","soy_drink_ca","kale"],"sources":["eu432"]},
+   {"title":"Heart health","why":"Nuts, seeds, olive oil, soy and oats supply unsaturated fats and fibre.","evidence":"Strong for replacing saturated with unsaturated fat.","foods":["walnut","flax","chia","olive_oil","oats","tofu","edamame"],"sources":["eu432"]}
+  ],"note":"Pregnancy and breastfeeding have different needs and are not covered by this app."}
+ },
+ "caps": [{"food":"brazil_nut","gramsPerWeek":30,"why":"Brazil nuts are extremely rich in selenium; a few a week are enough."}]
+}

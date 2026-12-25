@@ -1,0 +1,11 @@
+[project]
+name = "personal-nutritionist"
+version = "0.1.0"
+description = "Data scripts and tests for an offline weekly vegetarian meal planner"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = []
+
+[tool.uv]
+# The app is the static site in docs/; the Python files are run as scripts.
+package = false

@@ -1,0 +1,9 @@
+raw_nutrition_data/
+personal/
+*backup*.json
+recipe_pack*.json
+.venv/
+__pycache__/
+*.pyc
+.claude/
+.DS_Store

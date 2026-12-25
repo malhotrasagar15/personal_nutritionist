@@ -1,0 +1,9 @@
+{"sources":{
+ "efsaDrv":{"title":"EFSA: Dietary Reference Values for nutrients, summary report (2017)","url":"https://www.efsa.europa.eu/sites/default/files/2017_09_DRVs_summary_report.pdf"},
+ "efsaUl":{"title":"EFSA: Overview on Tolerable Upper Intake Levels, version 11 (2025)","url":"https://www.efsa.europa.eu/sites/default/files/2024-05/ul-summary-report.pdf"},
+ "eu432":{"title":"Commission Regulation (EU) No 432/2012, permitted health claims","url":"https://eur-lex.europa.eu/eli/reg/2012/432/oj"},
+ "ciqual":{"title":"Anses. 2020. Ciqual French food composition table (CC BY 4.0)","url":"https://doi.org/10.5281/zenodo.4770202"},
+ "usda":{"title":"USDA SR Legacy and FNDDS, as compiled by MyFoodData","url":"https://fdc.nal.usda.gov/"},
+ "ifct":{"title":"Longvah T. et al. Indian Food Composition Tables 2017, National Institute of Nutrition","url":"https://www.nin.res.in/"},
+ "off":{"title":"Open Food Facts (ODbL), used for optional barcode lookup","url":"https://world.openfoodfacts.org/"}
+}}
