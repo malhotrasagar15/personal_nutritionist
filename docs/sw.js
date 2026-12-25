@@ -1,5 +1,5 @@
 // Offline support. VERSION is written by scripts/stamp_sw.py.
-const VERSION = '9ad35525de43';
+const VERSION = '8788d0c06677';
 const CORE = ['./', 'index.html', 'styles.css', 'manifest.webmanifest', 'icons/icon.svg', 'icons/icon-192.png', 'icons/icon-512.png',
   ...['app', 'barcode', 'grocery', 'label', 'nutrition', 'planner', 'planner.worker', 'store'].map(f => `js/${f}.js`),
   ...['foods', 'recipes', 'targets', 'wellness', 'sources'].map(f => `data/${f}.json`)];
