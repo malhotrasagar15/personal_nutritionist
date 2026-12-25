@@ -1,5 +1,7 @@
 # Week Plate
 
+**Using an LLM to build a tool that can help me plan my meals over the whole week**
+
 A weekly vegetarian meal planner that runs in the browser and can be installed on a phone. It balances nutrients over the whole week, limits how often you cook, and builds the shopping list.
 
 - Three different plans per week, with swaps and nutrient coverage
