@@ -4,6 +4,7 @@ import { ACTIVITIES, dailyTargets, indexFoods, recipeNutrition, supplementsPerDa
 import { createPlanner, geneOf, slotKey } from './planner.js';
 import { groceries, groceryText, recipeText, amountText, calendarFile } from './grocery.js';
 import { parseLabel, checkLabel, readText, readBarcode, lookupBarcode, validBarcode } from './label.js';
+import { plain, foodMatches, findFood } from './search.js';
 
 const $ = (sel, el = document) => el.querySelector(sel);
 const view = $('#view'), sheet = $('#sheet'), tabs = $('#tabs');
@@ -256,7 +257,7 @@ function checkinView() {
   <div class="actions"><button class="primary" data-act="make-plans" ${busy ? 'disabled' : ''}>${busy ? 'Planning…' : 'Show three plans'}</button><button data-act="back">Cancel</button></div>`;
 }
 const foodPicker = (act, label) => `<label>${label}<input type="search" list="foodlist" data-pick="${act}" placeholder="Type a food" autocomplete="off"></label><datalist id="foodlist">${[...foods.values()].filter(f => f.aisle !== 'none').map(f => `<option value="${esc(f.name)}">`).join('')}</datalist>`;
-const foodByName = name => [...foods.values()].find(f => f.name.toLowerCase() === name.trim().toLowerCase());
+const foodByName = name => findFood(foods.values(), name);
 
 /** Every dish in a plan, grouped by how it is prepared, with the days it is eaten. */
 function planMeals(plan) {
@@ -303,7 +304,7 @@ function shopView() {
 const isOwn = r => S.ownRecipes.some(x => x.id === r.id);
 function recipesView() {
   const q = search.toLowerCase();
-  const list = [...recipes.values()].filter(r => r.meal.includes(recipeFilter) && (!q || r.name.toLowerCase().includes(q) || r.ing.some(([id]) => foods.get(id)?.name.toLowerCase().includes(q)))).sort((a, b) => isOwn(b) - isOwn(a) || a.name.localeCompare(b.name));
+  const list = [...recipes.values()].filter(r => r.meal.includes(recipeFilter) && (!q || plain(r.name).includes(plain(q)) || r.ing.some(([id]) => foods.has(id) && foodMatches(foods.get(id), q)))).sort((a, b) => isOwn(b) - isOwn(a) || a.name.localeCompare(b.name));
   return `<h1>Recipes</h1><div class="actions"><button data-act="page" data-v="recipeForm">Add my own</button><button data-act="import-pack">${S.packRecipes.length ? 'Replace recipe pack' : 'Import recipe pack'}</button></div>
   ${S.packRecipes.length ? `<label class="check"><input type="checkbox" data-act="use-pack" ${S.settings.usePack ? 'checked' : ''}>Use the imported pack (${S.packRecipes.length} recipes)</label>` : ''}
   <input type="search" id="search" placeholder="Search by name or ingredient" aria-label="Search recipes" value="${esc(search)}">
@@ -353,7 +354,7 @@ async function keepAwake(on) {
 document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && $('.cook')) { wake = null; keepAwake(true); } });
 
 function foodsView() {
-  const q = search.toLowerCase(), list = [...foods.values()].filter(f => f.aisle !== 'none' && (!q ? S.customFoods.some(c => c.id === f.id) || prefOf(f.id) : f.name.toLowerCase().includes(q))).sort((a, b) => a.name.localeCompare(b.name)).slice(0, 60);
+  const q = search.toLowerCase(), list = [...foods.values()].filter(f => f.aisle !== 'none' && (!q ? S.customFoods.some(c => c.id === f.id) || prefOf(f.id) : foodMatches(f, q))).sort((a, b) => a.name.localeCompare(b.name)).slice(0, 60);
   return `<h1>Foods</h1><p class="soft">Say what you like or never eat, and add products from a label.</p>
   <div class="actions"><button class="primary" data-act="new-product">Add a product</button></div>
   <input type="search" id="search" placeholder="Search ${foods.size - 1} foods" aria-label="Search foods" value="${esc(search)}">

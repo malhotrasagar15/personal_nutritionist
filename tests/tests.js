@@ -3,6 +3,7 @@ import { createPlanner, cookDays, layout, geneOf } from '../docs/js/planner.js';
 import * as G from '../docs/js/grocery.js';
 import * as L from '../docs/js/label.js';
 import * as store from '../docs/js/store.js';
+import { foodMatches, findFood } from '../docs/js/search.js';
 import { decodeBarcode } from '../docs/js/barcode.js';
 
 const results = [];
@@ -136,6 +137,11 @@ await test('planner: swap, keep and lock', () => {
   const food = p.info.get(plan.genes.main[0]).r.ing[0][0], q = planner({ prefs: { never: [food], keep: plan.meals.map(m => m.id) } });
   q.evaluate(plan.genes); ok(!q.pools.main.some(x => x.r.id === plan.genes.main[0]), 'excluded dish offered');
 });
+await test('search: other names and spelling', () => {
+  const hit = (q, id) => ok(foodMatches(foods.get(id), q), `${q} does not find ${id}`), all = [...foods.values()];
+  for (const [q, id] of [['zuchini', 'courgette'], ['Zucchini', 'courgette'], ['courgete', 'courgette'], ['calabacín', 'courgette'], ['eggplant', 'aubergine'], ['arugula', 'rocket'], ['cilantro', 'coriander_leaf'], ['garbanzo', 'chickpeas'], ['yoghurt', 'yogurt'], ['bhindi', 'okra']]) hit(q, id);
+  ok(!foodMatches(foods.get('carrot'), 'zucchini')); eq([findFood(all, 'zuchini')?.id, findFood(all, 'Carrot')?.id, findFood(all, 'capsicum'), findFood(all, '')], ['courgette', 'carrot', undefined, undefined]);
+});
 await test('grocery: merging, scaling and text', () => {
   const rs = new Map([['a', { id: 'a', servings: 2, ing: [['onion', 200], ['water', 500]] }], ['b', { id: 'b', servings: 1, ing: [['onion', 50]] }]]);
   const g = G.groceries({ portion: 1.5, meals: [{ id: 'a', meal: 'lunch' }, { id: 'b', meal: 'snack' }] }, rs, foods, { people: 2 });
@@ -190,7 +196,7 @@ if (pack) await test('pack: plausible nutrients per portion', () => {
   stats.packOutliers = out; ok(out.length < 8, `${out.length} outliers`);
 });
 await test('privacy: no camera access in shipped code', async () => {
-  for (const f of ['index.html', 'sw.js', ...['app', 'barcode', 'grocery', 'label', 'nutrition', 'planner', 'planner.worker', 'store'].map(x => `js/${x}.js`), 'vendor/tesseract/tesseract.min.js', 'vendor/tesseract/worker.min.js']) {
+  for (const f of ['index.html', 'sw.js', ...['app', 'barcode', 'grocery', 'label', 'nutrition', 'planner', 'planner.worker', 'search', 'store'].map(x => `js/${x}.js`), 'vendor/tesseract/tesseract.min.js', 'vendor/tesseract/worker.min.js']) {
     const t = await (await fetch(`../docs/${f}`)).text(); ok(!/getUserMedia|mediaDevices|\scapture[\s=>]/.test(t), f);
   }
 });

@@ -1,7 +1,7 @@
 // Offline support. VERSION is written by scripts/stamp_sw.py.
-const VERSION = '8788d0c06677';
+const VERSION = '657debbea16a';
 const CORE = ['./', 'index.html', 'styles.css', 'manifest.webmanifest', 'icons/icon.svg', 'icons/icon-192.png', 'icons/icon-512.png',
-  ...['app', 'barcode', 'grocery', 'label', 'nutrition', 'planner', 'planner.worker', 'store'].map(f => `js/${f}.js`),
+  ...['app', 'barcode', 'grocery', 'label', 'nutrition', 'planner', 'planner.worker', 'search', 'store'].map(f => `js/${f}.js`),
   ...['foods', 'recipes', 'targets', 'wellness', 'sources'].map(f => `data/${f}.json`)];
 const APP = `app-${VERSION}`, VENDOR = 'vendor-1';
 
